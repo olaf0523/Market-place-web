@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Toko;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -48,6 +49,15 @@ class TokoController extends Controller {
         //
     }
 
+    public function cekToko($id) {
+        $user = User::where('id', $id)->with('toko')->first();
+        if ($user) {
+            return $this->success($user);
+        } else {
+            return $this->error("User tidak ditemukan");
+        }
+    }
+
     public function success($data, $message = "success") {
         return response()->json([
             'code' => 200,
@@ -61,10 +71,5 @@ class TokoController extends Controller {
             'code' => 400,
             'message' => $message
         ], 400);
-//        return response()->json([
-//            'ok' => false,
-//            'error_code' => 400,
-//            'description' => $message
-//        ], 400);
     }
 }
