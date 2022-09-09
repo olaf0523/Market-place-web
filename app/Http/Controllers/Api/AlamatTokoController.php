@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Helper;
 use App\Models\AlamatToko;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 class AlamatTokoController extends Controller {
+
+    use Helper;
+
     public function index() {
 
     }
@@ -64,20 +68,5 @@ class AlamatTokoController extends Controller {
         } else {
             return $this->error("Alamat tidak ditemukan");
         }
-    }
-
-    public function success($data, $message = "success") {
-        return response()->json([
-            'code' => 200,
-            'message' => $message,
-            'data' => $data
-        ]);
-    }
-
-    public function error($message) {
-        return response()->json([
-            'code' => 400,
-            'message' => $message
-        ], 400);
     }
 }
